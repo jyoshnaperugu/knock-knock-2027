@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Knock Knock, 2027</title>
+<meta name="claude:search" content="An interactive New Year visit story. Enter your name, pick an anime character, knock on a door, greet your friend, cut a cake, party and send an advance Happy New Year wish.">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:#2b2150;color:#3b2450;font:700 1.15rem Gaegu,cursive;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M16 28C-8 12 8-2 16 9C24-2 40 12 16 28Z' fill='%23ff6fa5' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 16 16,auto}
+button,input{font:inherit;cursor:inherit;border-radius:30px;border:2px solid #3b2450;padding:10px 18px;margin:4px}
+input{background:#fff;color:#3b2450;width:80%}
+button{background:#ff8fb8;color:#3b2450;box-shadow:0 3px 0 #3b2450}
+#stage{position:relative;width:min(96vw,430px);height:min(56vh,430px);background:linear-gradient(#ffd9c7 74%,#b9785a 74%);border-radius:200px 200px 16px 16px;overflow:hidden;border:5px solid #fff4dc}
+#panel{width:min(92vw,430px);background:#fff4dc;border-radius:20px;padding:10px;margin-top:10px;box-sizing:border-box}
+.who{position:absolute;bottom:6%;width:34%;transition:all 1s}
+#me{left:14%}#you{left:52%}
+.who svg{width:100%;animation:bob 1.4s infinite alternate}
+.hand{transition:transform .5s;transform-origin:60px 100px}
+.shake #me .hand{transform:rotate(-65deg)}
+.shake #you .hand{transform:rotate(65deg)}
+.hug #me{left:24%}.hug #you{left:42%}
+.party .who svg{animation:dance .5s infinite alternate}
+.deco{position:absolute;width:100%;top:8%;font-size:1.7rem;letter-spacing:8px}
+.year{position:absolute;width:100%;top:19%;font-size:4.5rem;color:#d6336c}
+#door{position:absolute;inset:0;background:radial-gradient(circle at 82% 55%,#ffd23f 0 9px,transparent 10px),repeating-linear-gradient(90deg,#8a4b6b 0 60px,#7a3f5e 60px 64px);transform-origin:left;transition:transform 1.2s;z-index:3;color:#fff4dc;padding-top:28%;font-size:2rem}
+#door.open{transform:perspective(900px) rotateY(-105deg)}
+#cake{position:absolute;left:37%;bottom:3%;font-size:5rem;z-index:2}
+.fx{position:fixed;pointer-events:none;z-index:9;font-size:1.6rem;animation:fly 1.6s forwards}
+.pick{display:inline-block;width:110px;padding:4px;background:#fff}
+.pick svg{width:100%}
+[hidden]{display:none}
+@keyframes bob{to{transform:translateY(-6px)}}
+@keyframes dance{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-14px)}}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="stage"><div class="deco">🎈✨🎊✨🎈</div><div class="year">2027</div>
+<div class="who" id="me"></div><div class="who" id="you" hidden></div><div id="cake" hidden>🎂</div>
+<div id="door">Knock knock,<br>2027 is near</div></div>
+<div id="panel" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id);
+function chibi(g){const hair=g?'#4a2545':'#2d3561',dress=g?'#ff6fa5':'#4d9de0';
+return `<svg viewBox="0 0 120 170" role="img" aria-label="${g?'girl':'boy'} character">${g?`<path d="M18 55Q10 125 35 115H85Q110 125 102 55Z" fill="${hair}"/>`:''}
+<path d="M45 140v25M75 140v25" stroke="#3b2450" stroke-width="10" stroke-linecap="round"/>
+<path d="${g?'M45 90H75L94 145H26Z':'M38 90H82V143H38Z'}" fill="${dress}"/>
+<g class="hand"><path d="M60 100${g?'Q30 110 25 130M60 100Q90 110 95 130':'Q28 105 24 132M60 100Q92 105 96 132'}" fill="none" stroke="#ffcfae" stroke-width="9" stroke-linecap="round"/></g>
+<circle cx="60" cy="52" r="40" fill="#ffdcc2"/>
+<path d="${g?'M20 55Q18 8 60 10Q104 10 100 55Q75 45 68 25Q52 48 20 55Z':'M19 50L24 20L42 22L58 4L68 18L92 16L101 50L78 34L70 44L58 30L44 45L38 34Z'}" fill="${hair}"/>
+<g fill="#3b2450"><ellipse cx="45" cy="60" rx="5" ry="8"/><ellipse cx="75" cy="60" rx="5" ry="8"/></g><g fill="#fff"><circle cx="47" cy="57" r="2"/><circle cx="77" cy="57" r="2"/></g>
+<path d="M53 75Q60 82 67 75" fill="none" stroke="#3b2450" stroke-width="3" stroke-linecap="round"/>
+<g fill="#ff8fa3" opacity=".6"><circle cx="34" cy="71" r="6"/><circle cx="86" cy="71" r="6"/></g>
+${g?'<path d="M82 18l16-9v20zM82 18L66 9v20z" fill="#ff6fa5"/>':''}</svg>`}
+let name='',nick='';
+function say(text,btns=[]){const p=$('panel');p.textContent='';const d=document.createElement('div');d.textContent=text;p.append(d);
+for(const [label,fn] of btns){const b=document.createElement('button');b.textContent=label;b.onclick=fn;p.append(b)}return p}
+function burst(x,y,set='💖',n=1){for(let i=0;i<n;i++){const e=document.createElement('span');e.className='fx';e.textContent=[...set][i%[...set].length];e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--x',(Math.random()*240-120)+'px');e.style.setProperty('--y',(Math.random()*260-170)+'px');document.body.append(e);setTimeout(()=>e.remove(),1600)}}
+const boom=()=>burst(innerWidth/2,innerHeight*.4,'🎉✨💖🎊⭐',35);
+onpointerdown=e=>burst(e.clientX,e.clientY);
+function start(){const p=say('Who is visiting? (I will see your name when you finish.)');
+const a=document.createElement('input'),b=document.createElement('input');a.placeholder='Your name';b.placeholder='What do you call me?';a.maxLength=b.maxLength=24;a.setAttribute('aria-label',a.placeholder);b.setAttribute('aria-label',b.placeholder);
+const go=document.createElement('button');go.textContent='Next';go.onclick=()=>{name=a.value.trim();nick=b.value.trim();if(!name||!nick){p.firstChild.textContent='Fill in both, please 🥺';return}pick()};p.append(a,b,go)}
+function pick(){const p=say('Which one is you?');for(const g of [true,false]){const b=document.createElement('button');b.className='pick';b.innerHTML=chibi(g);b.onclick=()=>{$('you').innerHTML=chibi(g);knock()};p.append(b)}}
+function knock(){say(name+', you are at my door.',[['✊ Knock knock',()=>{burst(innerWidth/2,innerHeight*.35,'💥',3);say('Coming…');setTimeout(open,900)}]])}
+function open(){$('me').innerHTML=chibi(true);$('you').hidden=false;$('door').className='open';
+say(`Yay, ${name}! Welcome to my room. How will you greet ${nick}?`,[['🤝 Handshake',()=>greet(false)],['🤗 Handshake + hug',()=>greet(true)]])}
+function greet(hug){$('stage').classList.add('shake');say('🤝 Happy New Year!');
+setTimeout(()=>{if(hug){$('stage').classList.add('hug');burst(innerWidth/2,innerHeight*.4,'💖',15)}
+setTimeout(()=>{$('stage').classList.remove('shake','hug');$('cake').hidden=false;say('Cake time!',[['🔪 Cut the cake',cut]])},1800)},hug?1100:300)}
+function cut(){$('cake').textContent='🍰🍰';$('cake').style.left='29%';boom();say('Sweet! Now what?',[['🎶 Start the party',party]])}
+function party(){$('stage').classList.add('party');boom();const t=setInterval(boom,1100);
+say(`Party time! Now wish ${nick}.`,[[`💌 Happy New Year, ${nick}!`,()=>{clearInterval(t);$('stage').classList.remove('party');say(`Happy New Year, ${name}! Byee 👋`,[[`🎂 Wait… Advance Happy Birthday, ${nick}!`,()=>{boom();burst(innerWidth/2,innerHeight*.4,'🎂🎁🎈',20);say(`Aww, you remembered! 🥹 Thank you, ${name}.`,[['🚪 Head out',()=>{fetch('https://script.google.com/macros/s/AKfycbwNbwKGvqA9WkzqbaeecOdgBP0WyajAixJ1jhNNlVTNHZIfqk6au5b6BWN9BMOc7GKf/exec',{method:'POST',mode:'no-cors',body:new URLSearchParams({name,nickname:nick})}).catch(()=>{});$('you').style.zIndex=4;$('you').style.left='33%';$('door').innerHTML='Byee<br>❤️';$('door').className='';burst(innerWidth/2,innerHeight*.35,'❤️💖',20);say(`Byee, ${name}! ❤️`,[['↺ Visit again',()=>location.reload()]])}]])}]])}]])}
+start();
+</script></body></html>
